@@ -33,6 +33,7 @@ using MarcusMedina.Fluent.Data.Extensions;
 // JSON
 "{\"name\":\"Anna\"}".IsValidJson();   // true
 "say \"hi\"".ToJsonString();           // "say \\\"hi\\\""
+new { Name = "Anna" }.ToJson();        // "{\"name\":\"Anna\"}"
 
 // XML
 "<tag>".ToXmlContent();                // "&lt;tag&gt;"

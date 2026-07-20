@@ -24,9 +24,12 @@ using MarcusMedina.Fluent.Data.Extensions;
 // Split a CSV line respecting quoted fields
 "a,b,\"c,d\",e".SplitCsvLine();   // ["a", "b", "c,d", "e"]
 
-// Serialize a collection to CSV
-var names = new List<string> { "Anna", "Bob" };
-names.ToCsv();  // "Anna\r\nBob\r\n"
+// Serialize rows to a CSV document
+var rows = new List<IEnumerable<object?>> { new object[] { "Anna", 30 }, new object[] { "Bob", 25 } };
+rows.ToCsvDocument();  // "Anna,30\r\nBob,25"
+
+// Parse a CSV document back into rows
+"Anna,30\r\nBob,25".FromCsvDocument();  // IEnumerable<string[]>
 ```
 
 ## JSON
@@ -39,9 +42,9 @@ names.ToCsv();  // "Anna\r\nBob\r\n"
 "{}".IsValidJson();                // true
 "not json".IsValidJson();          // false
 
-// Serialize object to JSON array
-var items = new[] { "a", "b" };
-items.ToJsonArray();               // "[\"a\",\"b\"]"
+// Serialize/deserialize objects
+new Person("Anna", 30).ToJson();   // "{\"name\":\"Anna\",\"age\":30}"
+json.FromJson<Person>();           // Person { Name = "Anna", Age = 30 }
 ```
 
 ## XML
