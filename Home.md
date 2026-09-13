@@ -1,6 +1,6 @@
 # MarcusMedina.Fluent.Data
 
-Fluent extension methods for CSV, JSON and XML — format conversion directly on `string`, `object` and collections.
+Fluent extension methods for CSV, JSON and XML — format conversion directly on `string`, `object` and collections. Zero external dependencies.
 
 ```bash
 dotnet add package MarcusMedina.Fluent.Data
@@ -12,33 +12,13 @@ dotnet add package MarcusMedina.Fluent.Data
 >
 > In this case, I wanted a fluent layer solid enough that I'd trust it with real log data again, not just toy examples.
 
-## Who this is for
-
-- **New to C#?** A gentle way to see fluent extension methods in action on data you already understand (CSV/JSON strings) — no framework to install, just `using` and go.
-- **Professional?** A lightweight format-conversion layer for log parsing, import/export scripts, and small ETL jobs where pulling in a full data-processing framework would be overkill.
-
 ## Pages
-- [[Getting Started]]
-- [[API Reference]]
 
-## Quick Example
+- [Getting Started](Getting-Started) — install and a first CSV/JSON/XML example
+- [API Overview](API-Overview) — the full extension method surface
+- [Advanced Usage](Advanced-Usage) — typed CSV mapping and full-document generation
 
-```csharp
-using MarcusMedina.Fluent.Data.Extensions;
+## Source
 
-// CSV
-"hello, world".ToCsvField();           // "\"hello, world\""
-"a,b,\"c,d\"".SplitCsvLine();          // ["a", "b", "c,d"]
-
-// JSON
-"{\"name\":\"Anna\"}".IsValidJson();   // true
-"say \"hi\"".ToJsonString();           // "say \\\"hi\\\""
-new { Name = "Anna" }.ToJson();        // "{\"name\":\"Anna\"}"
-
-// XML
-"<tag>".ToXmlContent();                // "&lt;tag&gt;"
-```
-
-## Links
-- [NuGet.org](https://www.nuget.org/packages/MarcusMedina.Fluent.Data/)
-- [GitHub](https://github.com/MarcusMedinaPro/MarcusMedina.Fluent.Data)
+- [GitHub repository](https://github.com/MarcusMedinaPro/MarcusMedina.Fluent.Data)
+- [NuGet package](https://www.nuget.org/packages/MarcusMedina.Fluent.Data/)
